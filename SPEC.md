@@ -325,6 +325,7 @@ This is the default mode and applies when no manifest is present or when `manife
 - Provide navigation UI (for example, a sidebar or table of contents)
 - Support cross-document linking
 - Allow users to open any file directly, not only the entry point
+- Produce a single output that collects several of the documents (for example, for printing or export), provided each document remains a distinct part of it that can be told apart from the others (for example, a section of its own that starts with its own content). A collection is not a merge: it doesn't make the documents one logical document, and the archive is unchanged.
 
 > **Note on navigation structure:** This specification does not define ordered navigation, pagination, or table-of-contents layout. `project` mode establishes that documents MUST be preserved as separate units; it does not mandate how consumers surface navigation to users.
 

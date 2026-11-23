@@ -10,6 +10,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Section 5.7.3: a consumer **MAY** produce a single output that collects several of a project's documents (for example, to print or export them as one file), provided each document stays a distinct part of it that can be told apart from the others. Such a collection isn't a merge, which stays forbidden. Consumers that only open documents separately are unaffected; no change to the format.
 - Sections 5.8 and 13.2: an archive's `AGENTS.md` and other content is untrusted when the archive comes from someone else. Agents **SHOULD** follow `AGENTS.md` only for how to read and handle the archive, and **SHOULD** treat everything they pass to a language model as data, not instructions, since an archive can carry a prompt injection. Guidance for agents; no change to the format or conformance.
 - `examples/implementers.md` section 6: listing requests go through the new issue form, and the developer posts the statement publicly themselves (an issue, or a page on their own site as a fallback).
 
