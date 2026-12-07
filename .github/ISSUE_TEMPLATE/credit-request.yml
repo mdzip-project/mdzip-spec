@@ -1,0 +1,58 @@
+name: Credit request
+description: Ask to be thanked by name on mdzip.org for testing, reporting, writing about, translating or building part of MDZip.
+title: "Credit request: <your name>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping make MDZip a thing! This adds you to [People making it a thing](https://mdzip.org/contribute.html#people) on mdzip.org, with a link to what you did. We check the link and add you within a week.
+
+        [What counts](https://mdzip.org/contribute.html#people): a test script you ran, a bug report or idea that led to a change, an article, video or post about MDZip, a translation, code or docs, or adding MDZip to a directory or awesome list. Stars and ratings don't count. They're welcome, but app stores and marketplaces don't allow anything in return for them.
+
+        Built an app that supports `.mdz`? Use the [listing request](https://github.com/mdzip-project/mdzip-spec/issues/new?template=listing-request.yml) instead, for [Works With](https://mdzip.org/works-with.html).
+  - type: input
+    id: name
+    attributes:
+      label: Name to show
+      description: Your name or a nickname.
+    validations:
+      required: true
+  - type: dropdown
+    id: kinds
+    attributes:
+      label: What you did
+      multiple: true
+      options:
+        - Testing
+        - Bug reports and ideas
+        - Writing and videos
+        - Translation
+        - Code and docs
+        - Directory listings
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links to your work
+      description: Public pages that show it, one per line, each with a few words saying what it is. For example a Discussions post with test results, an issue, an article or a pull request.
+      placeholder: |
+        Studio test on an Intel Mac: https://github.com/orgs/mdzip-project/discussions/...
+    validations:
+      required: true
+  - type: dropdown
+    id: github
+    attributes:
+      label: Link your name to your GitHub profile?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: You may list my name and these links on mdzip.org. I can ask to be removed at any time.
+          required: true
