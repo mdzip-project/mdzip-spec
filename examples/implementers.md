@@ -287,6 +287,8 @@ by email. Questions about it are asked on the issue, where you and later
 implementers can see the answers. If you'd rather not use GitHub, publish
 the same information on your own site and email the link instead.
 
+If your app's source is on GitHub, add the `mdzip` topic to the repository, so people browsing [github.com/topics/mdzip](https://github.com/topics/mdzip) can find it. It's optional and separate from the listing.
+
 ### Filling in the request with an AI coding assistant
 
 The form is in English and the support details are long. If an AI coding
