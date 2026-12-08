@@ -287,6 +287,59 @@ by email. Questions about it are asked on the issue, where you and later
 implementers can see the answers. If you'd rather not use GitHub, publish
 the same information on your own site and email the link instead.
 
+### Filling in the request with an AI coding assistant
+
+The form is in English and the support details are long. If an AI coding
+assistant works on your app, it can check your code against the checklist,
+run the validation and fill in the form for you, then show it to you in your
+own language before anything is posted. Paste this prompt into your
+assistant from your app's project folder:
+
+```text
+Fill in an mdzip.org listing request for this app, so it can be listed as
+supporting MDZip (.mdz) files. Don't post anything until I approve it.
+
+The form:
+  https://github.com/mdzip-project/mdzip-spec/blob/main/.github/ISSUE_TEMPLATE/listing-request.yml
+What each item means (sections 1, 2 and 3):
+  https://github.com/mdzip-project/mdzip-spec/blob/main/examples/implementers.md
+Specification: https://github.com/mdzip-project/mdzip-spec/blob/main/SPEC.md
+
+1. Find this app's .mdz code: opening, creating, saving changes, exporting.
+   Work out which roles it plays (section 1 of the guide).
+2. Answer every item in the form's Support details for those roles with
+   yes, no or partly, from what the code does, not from what it is meant to
+   do. Add a short note where it helps, naming the file or function. If you
+   can't tell, write "not checked".
+3. Install the mdz CLI (https://github.com/mdzip-project/mdzip-cli) and run
+   `mdz validate` on: a new document the app creates, one with images, and
+   https://github.com/mdzip-project/mdzip-spec/raw/main/examples/samples/keep-on-save.mdz
+   after the app has opened, edited and saved it. Use the app's real save
+   code, not a separate script. Report each result as it came out, errors
+   included.
+4. Fill in the other fields from the project: name, product or download
+   page, repository, license, released version, and the platforms where
+   .mdz support has shipped in a release (not planned ones). Leave optional
+   fields empty when you don't know, and ask me for the developer name to
+   show, the one-sentence description, and whether to give logo and
+   announcement permission.
+5. Put every no, partly and "not checked" under Known gaps. Don't fix the
+   app's code in this task; list what you'd fix instead.
+6. Write the request in English, with each form field's label as a "###"
+   heading, in the form's order. For dropdowns, use one of the form's
+   options word for word. For checkboxes, use "- [x]" and "- [ ]" lines with
+   the form's labels. Title: "Listing request: <app name>".
+7. Show me the whole request, with a translation into my language if I
+   don't write to you in English, and wait for my OK.
+8. When I approve it, post it from my GitHub account:
+   gh issue create -R mdzip-project/mdzip-spec --title "..." --body-file <file>
+   Don't add labels; the maintainers do that.
+```
+
+A request filed this way is still yours: it's posted from your account, and
+the answers come from your code and your test results. Read it before you
+approve it, since the listing will link to it.
+
 ## 7. Questions and feedback
 
 If a requirement is unclear, a sample or fixture looks wrong, or the

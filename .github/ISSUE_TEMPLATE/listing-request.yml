@@ -11,6 +11,8 @@ body:
         Before you post, go through the [conformance guide](https://github.com/mdzip-project/mdzip-spec/blob/main/examples/implementers.md): the checklist in section 2 and the tests in section 3. Conformance is self-assessed. Known gaps are fine; the listing will say what's supported.
 
         If you've already written up what your app supports, for example as a table, you can paste it into **Support details** and fill in the short fields above it.
+
+        Does an AI coding assistant work on your app? [This prompt](https://github.com/mdzip-project/mdzip-spec/blob/main/examples/implementers.md#filling-in-the-request-with-an-ai-coding-assistant) has it check your code, run the validation and fill in this form for you, with a translation into your language to review before it posts.
   - type: input
     id: app
     attributes:
