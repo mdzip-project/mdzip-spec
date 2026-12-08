@@ -1,8 +1,8 @@
 # MDZip (.mdz) File Format Specification
 
-**Version:** 1.2.1  
+**Version:** 1.2.2  
 **Status:** Final  
-**Date:** 2026-10-25
+**Date:** 2026-12-07
 
 ---
 
@@ -766,11 +766,17 @@ These syntaxes are dialect-specific, and a renderer that doesn't know them shows
 | Property | Value |
 |----------|-------|
 | **File extension** | `.mdz` |
-| **MIME type** | Proposed `application/vnd.mdzip` |
+| **MIME type** | `application/vnd.mdzip+zip` |
+| **Alias** | `application/vnd.mdzip` |
+| **Apple Uniform Type Identifier** | `org.mdzip.mdz` |
 
-Producers and consumers **SHOULD** use the `.mdz` file extension. The proposed MIME type `application/vnd.mdzip` **SHOULD** be used when the format is transmitted over HTTP or identified in metadata.
+Producers and consumers **SHOULD** use the `.mdz` file extension.
 
-`application/vnd.mdzip` is currently an unregistered vendor media type in this specification. Until formal registration is completed, implementations **MAY** treat it as provisional for interoperability testing. For broad interoperability, servers **MAY** use `application/zip` or `application/octet-stream` as a fallback until `application/vnd.mdzip` is more widely recognized.
+The MIME type is `application/vnd.mdzip+zip`. The `+zip` structured syntax suffix ([RFC 6839](https://www.rfc-editor.org/rfc/rfc6839)) says that every `.mdz` file is a ZIP archive ([Section 4](#4-file-format)). Producers and servers **SHOULD** use `application/vnd.mdzip+zip` when the format is transmitted over HTTP or identified in metadata. Earlier versions of this specification named the type `application/vnd.mdzip`, which remains an alias: consumers **SHOULD** accept both names as identifying an `.mdz` file. Servers **MAY** use `application/zip` or `application/octet-stream` as a fallback for clients that don't recognize either name.
+
+Registration of `application/vnd.mdzip+zip` in the IANA vendor tree, with `application/vnd.mdzip` as an alias, is in progress. Until it is approved, implementations **MAY** treat the type as provisional.
+
+On Apple platforms (macOS, iOS, iPadOS), `.mdz` files are identified by the Uniform Type Identifier `org.mdzip.mdz`, which conforms to `public.zip-archive` and `public.data`. Apple-platform producers and consumers **SHOULD** use this identifier and **SHOULD NOT** declare a different identifier for the format, so that every MDZip app on a device treats `.mdz` files as the same type. [Section 16.7](#167-declaring-the-file-type-on-apple-platforms) shows how to declare it.
 
 ---
 
@@ -1096,6 +1102,33 @@ To improve deterministic implementation quality, AI prompts should explicitly in
 - required conformance scope (minimum MUSTs vs. SHOULDs included);
 - required behavior for ambiguous entry points;
 - explicit test expectations from [`fixtures/README.md`](fixtures/README.md).
+
+### 16.7 Declaring the File Type on Apple Platforms
+
+Apple has no registry for Uniform Type Identifiers: each app declares the types it uses in its `Info.plist`, and the identifier only works across apps if they all declare the same one ([Section 10](#10-mime-type-and-file-extension)).
+
+- An app whose main purpose is editing MDZip documents may export the type (`UTExportedTypeDeclarations`).
+- Every other app should import it (`UTImportedTypeDeclarations`) with the same identifier, conformance and tags, and list `org.mdzip.mdz` under `LSItemContentTypes` in its `CFBundleDocumentTypes` entry with an `LSHandlerRank` of `Alternate` or `Default`, so it doesn't compete with the exporting app to be the default.
+
+```xml
+<key>UTImportedTypeDeclarations</key>
+<array>
+  <dict>
+    <key>UTTypeIdentifier</key><string>org.mdzip.mdz</string>
+    <key>UTTypeDescription</key><string>MDZip Document</string>
+    <key>UTTypeConformsTo</key>
+    <array><string>public.zip-archive</string><string>public.data</string></array>
+    <key>UTTypeTagSpecification</key>
+    <dict>
+      <key>public.filename-extension</key><array><string>mdz</string></array>
+      <key>public.mime-type</key>
+      <array><string>application/vnd.mdzip+zip</string><string>application/vnd.mdzip</string></array>
+    </dict>
+  </dict>
+</array>
+```
+
+In Swift, `UTType(importedAs: "org.mdzip.mdz")` refers to the type; the [`mdzip-core-swift`](https://github.com/mdzip-project/mdzip-core-swift) library provides it as `UTType.mdzip`.
 
 ---
 

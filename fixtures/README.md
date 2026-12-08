@@ -104,7 +104,7 @@ or from a working copy of this repository:
 
 ```sh
 # from the implementation repo, with mdzip-spec checked out alongside it
-node ../mdzip-spec/tools/sync-fixtures.mjs tests/fixtures --ref v1.2.1
+node ../mdzip-spec/tools/sync-fixtures.mjs tests/fixtures --ref v1.2.2
 ```
 
 This writes the fixtures and a `SPEC-FIXTURES.json` marker recording the tag,

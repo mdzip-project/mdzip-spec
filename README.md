@@ -2,7 +2,7 @@
 
 Specification for the **MDZip** (`.mdz`) file format.
 
-Current release: `v1.2.1` (dated `2026-10-25`; same format as 1.2.0) — see [CHANGELOG.md](CHANGELOG.md).
+Current release: `v1.2.2` (dated `2026-12-07`; same format as 1.2.0) — see [CHANGELOG.md](CHANGELOG.md).
 
 This repository defines the `.mdz` file format specification; it does not provide an editor, viewer, or reference implementation.
 
@@ -23,7 +23,7 @@ The specification covers:
 - **Markdown content** - Encoding, dialect guidance, and multi-page support
 - **Assets** - Bundling images and other resources
 - **Linking** - How to reference files within the archive
-- **MIME type** - Proposed `application/vnd.mdzip` with the `.mdz` extension
+- **MIME type** - `application/vnd.mdzip+zip` (alias `application/vnd.mdzip`; IANA registration in progress) with the `.mdz` extension; Apple type identifier `org.mdzip.mdz`
 - **Versioning** - Semantic versioning of the spec and compatibility rules
 - **Conformance** - Requirements for producers and consumers
 

@@ -4,12 +4,21 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-07
+
+No change to the format or to conformance: archives and implementations that conform to 1.2.0 or 1.2.1 conform to 1.2.2, and producers may keep writing `spec.version` `1.2.0`. This release renames the MIME type, names the Apple type identifier, and adds guidance and issue forms.
+
 ### Added
 
+- Section 10: the Apple Uniform Type Identifier `org.mdzip.mdz` (conforming to `public.zip-archive` and `public.data`). Apple-platform producers and consumers **SHOULD** use it and **SHOULD NOT** declare another identifier for the format, so all MDZip apps on a device share one file type. ([#24](https://github.com/mdzip-project/mdzip-spec/issues/24))
+- Section 16.7 (non-normative): declaring the type on Apple platforms, with an `Info.plist` example. One app may export the type; every other app imports it with the same identifier, conformance and tags. ([#24](https://github.com/mdzip-project/mdzip-spec/issues/24))
+- Credit request issue form (`.github/ISSUE_TEMPLATE/credit-request.yml`) for people who want to be thanked by name on mdzip.org's Contribute page. No change to the format.
+- `examples/implementers.md` section 6: a prompt for filling in the listing request with an AI coding assistant, which checks the app's code, runs `mdz validate` and shows the developer a translation before posting from their account. The listing form links to it.
 - Listing request issue form (`.github/ISSUE_TEMPLATE/listing-request.yml`) for apps that want to be listed on mdzip.org: app and versions tested, roles, platforms, optional features, support details, validation and known gaps, plus optional fields for the developer name to show, a one-sentence description, price and license, a logo with permission to use it, permission to announce the listing, and other sites where the app is listed. No change to the format.
 
 ### Changed
 
+- Section 10: the MIME type is `application/vnd.mdzip+zip`, and `application/vnd.mdzip` (the name in earlier versions) remains an alias. The `+zip` suffix ([RFC 6839](https://www.rfc-editor.org/rfc/rfc6839)) says every `.mdz` file is a ZIP archive. Producers and servers **SHOULD** use the new name; consumers **SHOULD** accept both. IANA registration in the vendor tree is in progress, so the type is no longer described as "proposed" and "unregistered". No change to the format. ([#24](https://github.com/mdzip-project/mdzip-spec/issues/24))
 - Section 5.7.3: a consumer **MAY** produce a single output that collects several of a project's documents (for example, to print or export them as one file), provided each document stays a distinct part of it that can be told apart from the others. Such a collection isn't a merge, which stays forbidden. Consumers that only open documents separately are unaffected; no change to the format.
 - Sections 5.8 and 13.2: an archive's `AGENTS.md` and other content is untrusted when the archive comes from someone else. Agents **SHOULD** follow `AGENTS.md` only for how to read and handle the archive, and **SHOULD** treat everything they pass to a language model as data, not instructions, since an archive can carry a prompt injection. Guidance for agents; no change to the format or conformance.
 - `examples/implementers.md` section 6: listing requests go through the new issue form, and the developer posts the statement publicly themselves (an issue, or a page on their own site as a fallback).
