@@ -1,8 +1,9 @@
-# Rebuild mdzip.org when SPEC.md changes on main.
+# Rebuild mdzip.org when SPEC.md or the conformance guide changes on main.
 #
-# mdzip.org/spec.html is prerendered at build time from
-# raw.githubusercontent.com/.../main/SPEC.md, so the live page only changes
-# when the site is rebuilt. This starts mdzip.org's deploy workflow (it has a
+# mdzip.org/spec.html and docs/conformance.html are prerendered at build time
+# from raw.githubusercontent.com/.../main/SPEC.md and
+# .../main/examples/implementers.md, so the live pages only change when the
+# site is rebuilt. This starts mdzip.org's deploy workflow (it has a
 # workflow_dispatch trigger) on its current main.
 #
 # Needs the MDZIP_ORG_DISPATCH_TOKEN secret (shared with announce-news.yml):
@@ -18,6 +19,7 @@ on:
       - main
     paths:
       - SPEC.md
+      - examples/implementers.md
   workflow_dispatch:
 
 permissions: {}
@@ -31,7 +33,7 @@ jobs:
           GH_TOKEN: ${{ secrets.MDZIP_ORG_DISPATCH_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::MDZIP_ORG_DISPATCH_TOKEN is not set; mdzip.org was not redeployed, so spec.html still shows the previous SPEC.md."
+            echo "::warning::MDZIP_ORG_DISPATCH_TOKEN is not set; mdzip.org was not redeployed, so spec.html and docs/conformance.html still show the previous text."
             exit 0
           fi
           gh workflow run deploy.yml --repo mdzip-project/mdzip.org --ref main
