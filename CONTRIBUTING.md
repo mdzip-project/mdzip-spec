@@ -38,3 +38,7 @@ Thanks for helping improve the MDZip (`.mdz`) specification.
   `.github/ISSUE_TEMPLATE/listing-request.yml`. It lists minor versions only
   (`1.2.x`), since patch releases don't change the format, so a patch release
   needs no change.
+- With every release, patch releases included, update the "New in" card on
+  mdzip.org's spec page (`spec.html` in the mdzip.org repo, after "The spec at
+  a glance"): the version and date, whether the format changed, and the three
+  or four changes that matter most to app developers, each with its section.
