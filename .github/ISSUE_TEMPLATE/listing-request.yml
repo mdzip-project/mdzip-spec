@@ -113,7 +113,28 @@ body:
         - label: Opens `.mdz` files (consumer)
         - label: Creates new `.mdz` files (producer, creation)
         - label: Saves changes to existing `.mdz` files (producer, modification)
+        - label: Imports `.mdz` files into a folder or another format, and leaves the `.mdz` as it is (consumer)
         - label: Shows Markdown as HTML (rendering consumer)
+  - type: dropdown
+    id: contents
+    attributes:
+      label: Managing the files inside an `.mdz`
+      description: Can someone add, rename or remove the files inside, such as images and other documents, without unzipping it? Adding a picture by putting it in the text doesn't count on its own.
+      # Keep in step with CONTENTS_SUPPORT in mdzip.org/scripts/lib/ecosystem.mjs.
+      options:
+        - "Yes"
+        - Only shows a list of them
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: import-export
+    attributes:
+      label: Import and export (optional)
+      description: What your app turns into an `.mdz`, and what it turns an `.mdz` into. One line each. The listing shows this.
+      placeholder: |
+        e.g. Exports a document, with its images, as an .mdz.
+        Imports Word files into an .mdz.
   - type: checkboxes
     id: optional
     attributes:
