@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Listing request issue form: asks whether people can manage the files inside an `.mdz` with the app, and what it imports and exports, as mdzip.org's Works With page now shows both. Roles has a choice for apps that import `.mdz` files without changing them. No change to the format.
+
 ## [1.2.2] - 2026-12-07
 
 No change to the format or to conformance: archives and implementations that conform to 1.2.0 or 1.2.1 conform to 1.2.2, and producers may keep writing `spec.version` `1.2.0`. This release renames the MIME type, names the Apple type identifier, and adds guidance and issue forms.
